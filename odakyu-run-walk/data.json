@@ -1,0 +1,572 @@
+{
+ "title": "小田急小田原線 全駅ラン＆ウォーク",
+ "date": "2026-12-27",
+ "startTime": "08:00",
+ "status": "before",
+ "source": "photo",
+ "updatedAt": null,
+ "counterEndpoint": "",
+ "note": "2026年12月27日（日）8:00 新宿スタート予定",
+ "stations": [
+  {
+   "name": "新宿",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "南新宿",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "参宮橋",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "代々木八幡",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "代々木上原",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "東北沢",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "下北沢",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "世田谷代田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "梅ヶ丘",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "豪徳寺",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "経堂",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "千歳船橋",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "祖師ヶ谷大蔵",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "成城学園前",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "喜多見",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "狛江",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "和泉多摩川",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "登戸",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "向ヶ丘遊園",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "生田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "読売ランド前",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "百合ヶ丘",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "新百合ヶ丘",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "柿生",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "鶴川",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "玉川学園前",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "町田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "相模大野",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "小田急相模原",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "相武台前",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "座間",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "海老名",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "厚木",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "本厚木",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "愛甲石田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "伊勢原",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "鶴巻温泉",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "東海大学前",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "秦野",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "渋沢",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "新松田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "開成",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "栢山",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "富水",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "螢田",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "足柄",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  },
+  {
+   "name": "小田原",
+   "arrival": null,
+   "photo": null,
+   "caption": null
+  }
+ ],
+ "sections": [
+  {
+   "from": "新宿",
+   "to": "南新宿",
+   "km": 0.92,
+   "mode": "run"
+  },
+  {
+   "from": "南新宿",
+   "to": "参宮橋",
+   "km": 0.91,
+   "mode": "walk"
+  },
+  {
+   "from": "参宮橋",
+   "to": "代々木八幡",
+   "km": 1.24,
+   "mode": "run"
+  },
+  {
+   "from": "代々木八幡",
+   "to": "代々木上原",
+   "km": 0.87,
+   "mode": "walk"
+  },
+  {
+   "from": "代々木上原",
+   "to": "東北沢",
+   "km": 0.98,
+   "mode": "run"
+  },
+  {
+   "from": "東北沢",
+   "to": "下北沢",
+   "km": 0.78,
+   "mode": "walk"
+  },
+  {
+   "from": "下北沢",
+   "to": "世田谷代田",
+   "km": 0.63,
+   "mode": "run"
+  },
+  {
+   "from": "世田谷代田",
+   "to": "梅ヶ丘",
+   "km": 0.79,
+   "mode": "walk"
+  },
+  {
+   "from": "梅ヶ丘",
+   "to": "豪徳寺",
+   "km": 0.73,
+   "mode": "run"
+  },
+  {
+   "from": "豪徳寺",
+   "to": "経堂",
+   "km": 1.03,
+   "mode": "walk"
+  },
+  {
+   "from": "経堂",
+   "to": "千歳船橋",
+   "km": 1.57,
+   "mode": "run"
+  },
+  {
+   "from": "千歳船橋",
+   "to": "祖師ヶ谷大蔵",
+   "km": 1.33,
+   "mode": "walk"
+  },
+  {
+   "from": "祖師ヶ谷大蔵",
+   "to": "成城学園前",
+   "km": 1.08,
+   "mode": "run"
+  },
+  {
+   "from": "成城学園前",
+   "to": "喜多見",
+   "km": 1.35,
+   "mode": "walk"
+  },
+  {
+   "from": "喜多見",
+   "to": "狛江",
+   "km": 1.13,
+   "mode": "run"
+  },
+  {
+   "from": "狛江",
+   "to": "和泉多摩川",
+   "km": 0.71,
+   "mode": "walk"
+  },
+  {
+   "from": "和泉多摩川",
+   "to": "登戸",
+   "km": 1.34,
+   "mode": "run"
+  },
+  {
+   "from": "登戸",
+   "to": "向ヶ丘遊園",
+   "km": 0.79,
+   "mode": "walk"
+  },
+  {
+   "from": "向ヶ丘遊園",
+   "to": "生田",
+   "km": 2.29,
+   "mode": "run"
+  },
+  {
+   "from": "生田",
+   "to": "読売ランド前",
+   "km": 1.4,
+   "mode": "walk"
+  },
+  {
+   "from": "読売ランド前",
+   "to": "百合ヶ丘",
+   "km": 1.32,
+   "mode": "run"
+  },
+  {
+   "from": "百合ヶ丘",
+   "to": "新百合ヶ丘",
+   "km": 1.07,
+   "mode": "walk"
+  },
+  {
+   "from": "新百合ヶ丘",
+   "to": "柿生",
+   "km": 2.1,
+   "mode": "run"
+  },
+  {
+   "from": "柿生",
+   "to": "鶴川",
+   "km": 1.89,
+   "mode": "walk"
+  },
+  {
+   "from": "鶴川",
+   "to": "玉川学園前",
+   "km": 3.33,
+   "mode": "run"
+  },
+  {
+   "from": "玉川学園前",
+   "to": "町田",
+   "km": 3.01,
+   "mode": "walk"
+  },
+  {
+   "from": "町田",
+   "to": "相模大野",
+   "km": 1.98,
+   "mode": "run"
+  },
+  {
+   "from": "相模大野",
+   "to": "小田急相模原",
+   "km": 2.61,
+   "mode": "walk"
+  },
+  {
+   "from": "小田急相模原",
+   "to": "相武台前",
+   "km": 2.6,
+   "mode": "run"
+  },
+  {
+   "from": "相武台前",
+   "to": "座間",
+   "km": 2.54,
+   "mode": "walk"
+  },
+  {
+   "from": "座間",
+   "to": "海老名",
+   "km": 3.55,
+   "mode": "run"
+  },
+  {
+   "from": "海老名",
+   "to": "厚木",
+   "km": 1.97,
+   "mode": "walk"
+  },
+  {
+   "from": "厚木",
+   "to": "本厚木",
+   "km": 1.73,
+   "mode": "run"
+  },
+  {
+   "from": "本厚木",
+   "to": "愛甲石田",
+   "km": 3.25,
+   "mode": "walk"
+  },
+  {
+   "from": "愛甲石田",
+   "to": "伊勢原",
+   "km": 4.03,
+   "mode": "run"
+  },
+  {
+   "from": "伊勢原",
+   "to": "鶴巻温泉",
+   "km": 4.53,
+   "mode": "walk"
+  },
+  {
+   "from": "鶴巻温泉",
+   "to": "東海大学前",
+   "km": 1.3,
+   "mode": "run"
+  },
+  {
+   "from": "東海大学前",
+   "to": "秦野",
+   "km": 4.89,
+   "mode": "walk"
+  },
+  {
+   "from": "秦野",
+   "to": "渋沢",
+   "km": 4.19,
+   "mode": "run"
+  },
+  {
+   "from": "渋沢",
+   "to": "新松田",
+   "km": 6.37,
+   "mode": "walk"
+  },
+  {
+   "from": "新松田",
+   "to": "開成",
+   "km": 3.08,
+   "mode": "run"
+  },
+  {
+   "from": "開成",
+   "to": "栢山",
+   "km": 2.46,
+   "mode": "walk"
+  },
+  {
+   "from": "栢山",
+   "to": "富水",
+   "km": 1.87,
+   "mode": "run"
+  },
+  {
+   "from": "富水",
+   "to": "螢田",
+   "km": 1.57,
+   "mode": "walk"
+  },
+  {
+   "from": "螢田",
+   "to": "足柄",
+   "km": 1.82,
+   "mode": "run"
+  },
+  {
+   "from": "足柄",
+   "to": "小田原",
+   "km": 1.9,
+   "mode": "walk"
+  }
+ ]
+}
