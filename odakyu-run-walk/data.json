@@ -5,7 +5,7 @@
  "status": "before",
  "source": "photo",
  "updatedAt": null,
- "counterEndpoint": "",
+ "counterEndpoint": "https://odakyu-access-counter.taiji007ai.workers.dev",
  "note": "2026年12月27日（日）8:00 新宿スタート予定",
  "stations": [
   {
