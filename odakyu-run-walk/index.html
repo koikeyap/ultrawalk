@@ -175,14 +175,29 @@ function render(d){
   const st=d.stations, sec=d.sections;
   const arrived=st.map(s=>toMin(s.arrival));
   let cur=-1; arrived.forEach((t,i)=>{ if(t!=null) cur=i; });
-  const totalKm=sec.reduce((a,s)=>a+s.km,0);
-  const doneKm=sec.slice(0,Math.max(cur,0)).reduce((a,s)=>a+s.km,0);
+  // 実測補正: data.measured {station, km, time} = その駅到着時点のウォッチ累計距離。
+  // 計画累計との差分を、通過済み距離・総距離に加算する（残り距離は計画残距離のまま）。
+  // ラン/ウォーク内訳は通過済み区間の比率で差分を按分し、合計が実測ベース総距離と一致する。
+  let corrKm=0;
+  if(d.measured && d.measured.station && d.measured.km!=null){
+    const mi=st.findIndex(s=>s.name===d.measured.station);
+    if(mi>=0 && cur>=mi){
+      const planCum=sec.slice(0,mi).reduce((a,s)=>a+s.km,0);
+      corrKm=d.measured.km-planCum;
+    }
+  }
+  const totalKm=sec.reduce((a,s)=>a+s.km,0)+corrKm;
+  const doneKm=sec.slice(0,Math.max(cur,0)).reduce((a,s)=>a+s.km,0)+corrKm;
   const start=toMin(d.startTime) ?? arrived[0];
   const elapsed=(cur>=0&&start!=null)?arrived[cur]-start:null;
   // run/walk aggregates over completed sections
   const agg={run:{km:0,min:0},walk:{km:0,min:0}};
   sec.forEach((s,i)=>{ if(i<cur&&arrived[i]!=null&&arrived[i+1]!=null){
     agg[s.mode].km+=s.km; agg[s.mode].min+=arrived[i+1]-arrived[i]; }});
+  if(corrKm && doneKm>corrKm){
+    const planDone=doneKm-corrKm, scale=doneKm/planDone;
+    agg.run.km*=scale; agg.walk.km*=scale;
+  }
   const statusBadge = d.status==="finished" ? '<span class="badge done">ゴール！</span>'
     : d.status==="running" ? '<span class="badge live">● 挑戦中</span>'
     : '<span class="badge">スタート前</span>';
@@ -208,7 +223,8 @@ function render(d){
   drawMap(d,cur); drawTable(d,cur,arrived);
   $("#foot").textContent = d.source==="gpx"
     ? "時刻はウォッチのGPXラップによる確定値です。距離は計画ルート（GPX v3）基準。"
-    : "時刻は駅写真の撮影時刻による速報値です。終了後、GPXラップで確定値に差し替えます。";
+    : "時刻は駅写真の撮影時刻による速報値です。終了後、GPXラップで確定値に差し替えます。"
+      + (d.measured?` 距離の合計はウォッチ実測（${d.measured.station} ${d.measured.time} 時点 ${Number(d.measured.km).toFixed(2)}km）で補正済み。`:"");
   setupCounter(d);
 }
 
