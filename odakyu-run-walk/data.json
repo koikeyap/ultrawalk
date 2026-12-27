@@ -4,7 +4,7 @@
  "startTime": "06:51",
  "status": "running",
  "source": "photo",
- "updatedAt": "08:59",
+ "updatedAt": "09:00",
  "counterEndpoint": "https://odakyu-access-counter.taiji007ai.workers.dev",
  "note": "新宿をスタートしました",
  "stations": [
@@ -570,8 +570,8 @@
   }
  ],
  "measured": {
-  "station": "世田谷代田",
-  "km": 7.92,
-  "time": "07:52"
+  "station": "狛江",
+  "km": 16.27,
+  "time": "08:59"
  }
 }
