@@ -4,7 +4,7 @@
  "startTime": "06:51",
  "status": "running",
  "source": "photo",
- "updatedAt": "10:25",
+ "updatedAt": "10:30",
  "counterEndpoint": "https://odakyu-access-counter.taiji007ai.workers.dev",
  "note": "新宿をスタートしました",
  "stations": [
@@ -570,8 +570,8 @@
   }
  ],
  "measured": {
-  "station": "狛江",
-  "km": 16.27,
-  "time": "08:59"
+  "station": "柿生",
+  "km": 27.85,
+  "time": "10:29"
  }
 }
