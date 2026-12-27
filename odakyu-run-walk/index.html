@@ -183,18 +183,19 @@ function render(d){
   if(d.measured && d.measured.station && d.measured.km!=null){
     const mi=st.findIndex(s=>s.name===d.measured.station);
     if(mi>=0 && cur>=mi){
-      const planCum=sec.slice(0,mi).reduce((a,s)=>a+s.km,0);
+      const planCum=sec.slice(0,mi).reduce((a,s,i)=>a+((st[i+1]&&st[i+1].lapKm!=null)?st[i+1].lapKm:s.km),0);
       corrKm=d.measured.km-planCum;
     }
   }
-  const totalKm=sec.reduce((a,s)=>a+s.km,0)+corrKm;
-  const doneKm=sec.slice(0,Math.max(cur,0)).reduce((a,s)=>a+s.km,0)+corrKm;
+  const effKm=(s,i)=>(st[i+1]&&st[i+1].lapKm!=null)?st[i+1].lapKm:s.km;
+  const totalKm=sec.reduce((a,s,i)=>a+effKm(s,i),0)+corrKm;
+  const doneKm=sec.slice(0,Math.max(cur,0)).reduce((a,s,i)=>a+effKm(s,i),0)+corrKm;
   const start=toMin(d.startTime) ?? arrived[0];
   const elapsed=(cur>=0&&start!=null)?arrived[cur]-start:null;
   // run/walk aggregates over completed sections
   const agg={run:{km:0,min:0},walk:{km:0,min:0}};
   sec.forEach((s,i)=>{ if(i<cur&&arrived[i]!=null&&arrived[i+1]!=null){
-    agg[s.mode].km+=s.km; agg[s.mode].min+=(st[i+1].lapMin!=null?st[i+1].lapMin:arrived[i+1]-arrived[i]); }});
+    agg[s.mode].km+=effKm(s,i); agg[s.mode].min+=(st[i+1].lapMin!=null?st[i+1].lapMin:arrived[i+1]-arrived[i]); }});
   if(corrKm && doneKm>corrKm){
     const planDone=doneKm-corrKm, scale=doneKm/planDone;
     agg.run.km*=scale; agg.walk.km*=scale;
@@ -202,7 +203,7 @@ function render(d){
   const statusBadge = d.status==="finished" ? '<span class="badge done">ゴール！</span>'
     : d.status==="running" ? '<span class="badge live">● 挑戦中</span>'
     : '<span class="badge">スタート前</span>';
-  const srcBadge = d.source==="gpx" ? '<span class="badge gpx">GPX確定値</span>'
+  const srcBadge = d.source==="gpx" ? '<span class="badge gpx">FIT確定値</span>'
     : '<span class="badge photo">写真速報値</span>';
   const nextSec = (cur>=0 && cur<sec.length)? sec[cur] : null;
   $("#statusLine").innerHTML = `${statusBadge} ${srcBadge} ` +
@@ -225,7 +226,7 @@ function render(d){
 
   drawMap(d,cur); drawTable(d,cur,arrived);
   $("#foot").textContent = d.source==="gpx"
-    ? "時刻はウォッチのGPXラップによる確定値です。距離は計画ルート（GPX v3）基準。"
+    ? "区間タイム・距離はウォッチのFITマニュアルラップによる確定値です（相模大野→小田急相模原の一時停止13分・約1.5km補正込み）。到着時刻は駅写真の時刻です。"
     : "時刻は駅写真の撮影時刻による速報値です。終了後、GPXラップで確定値に差し替えます。"
       + (d.measured?` 距離の合計はウォッチ実測（${d.measured.station} ${d.measured.time} 時点 ${Number(d.measured.km).toFixed(2)}km）で補正済み。`:"");
   setupCounter(d);
@@ -337,13 +338,13 @@ function drawTable(d,cur,arrived){
   const st=d.stations, sec=d.sections; let cum=0;
   $("#tbl tbody").innerHTML = st.map((s,i)=>{
     const secIn = i>0? sec[i-1] : null;
-    if(secIn) cum+=secIn.km;
+    if(secIn) cum+=(s.lapKm!=null?s.lapKm:secIn.km);
     const dt = (i>0&&arrived[i]!=null&&arrived[i-1]!=null)? (s.lapMin!=null?s.lapMin:arrived[i]-arrived[i-1]) : null;
     const cls = i===cur? "current" : i<cur? "passed" : "future";
     return `<tr class="${cls}"><td class="st">${i+1}. ${s.name}</td>
       <td>${s.arrival??"–"}</td>
       <td>${secIn?`<span class="mode ${secIn.mode}">${secIn.mode==="run"?"ラン":"歩"}</span>`:"スタート"}</td>
-      <td>${secIn?secIn.km.toFixed(2)+"km":"–"}</td>
+      <td>${secIn?(s.lapKm!=null?s.lapKm:secIn.km).toFixed(2)+"km":"–"}</td>
       <td>${dt!=null?fmtDur(dt):"–"}</td>
       <td>${dt!=null?fmtPace(dt,s.lapKm!=null?s.lapKm:secIn.km):"–"}</td>
       <td>${photoOf(s)?`<button class="thumb" onclick="openPhoto(${i})" aria-label="${esc(s.name)}の写真を拡大"><img src="${esc(photoOf(s).src)}" alt="${esc(s.name)}の写真" loading="lazy"></button>`:""}</td></tr>`;
