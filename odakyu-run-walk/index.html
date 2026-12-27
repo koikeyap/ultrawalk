@@ -204,8 +204,10 @@ function render(d){
     : '<span class="badge">スタート前</span>';
   const srcBadge = d.source==="gpx" ? '<span class="badge gpx">GPX確定値</span>'
     : '<span class="badge photo">写真速報値</span>';
+  const nextSec = (cur>=0 && cur<sec.length)? sec[cur] : null;
   $("#statusLine").innerHTML = `${statusBadge} ${srcBadge} ` +
     (cur>=0? `<b>${st[cur].name}</b> ${st[cur].arrival} 到着（${cur+1}駅目／47駅）`:"") +
+    (nextSec? `<div style="font-size:13px;margin-top:4px">次区間：${esc(nextSec.from)} → ${esc(nextSec.to)}（${nextSec.mode==="run"?"ラン":"ウォーク"} ${nextSec.km.toFixed(2)}km）</div>`:"") +
     (d.note? `<div style="font-size:12px;color:var(--mut);margin-top:4px">${d.note}</div>`:"");
   $("#headMeta").textContent =
     [d.date?`${d.date}`:"", d.startTime?`${d.startTime} 新宿スタート`:"",
