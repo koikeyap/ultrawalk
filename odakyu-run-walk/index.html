@@ -194,7 +194,7 @@ function render(d){
   // run/walk aggregates over completed sections
   const agg={run:{km:0,min:0},walk:{km:0,min:0}};
   sec.forEach((s,i)=>{ if(i<cur&&arrived[i]!=null&&arrived[i+1]!=null){
-    agg[s.mode].km+=s.km; agg[s.mode].min+=arrived[i+1]-arrived[i]; }});
+    agg[s.mode].km+=s.km; agg[s.mode].min+=(st[i+1].lapMin!=null?st[i+1].lapMin:arrived[i+1]-arrived[i]); }});
   if(corrKm && doneKm>corrKm){
     const planDone=doneKm-corrKm, scale=doneKm/planDone;
     agg.run.km*=scale; agg.walk.km*=scale;
@@ -336,14 +336,14 @@ function drawTable(d,cur,arrived){
   $("#tbl tbody").innerHTML = st.map((s,i)=>{
     const secIn = i>0? sec[i-1] : null;
     if(secIn) cum+=secIn.km;
-    const dt = (i>0&&arrived[i]!=null&&arrived[i-1]!=null)? arrived[i]-arrived[i-1] : null;
+    const dt = (i>0&&arrived[i]!=null&&arrived[i-1]!=null)? (s.lapMin!=null?s.lapMin:arrived[i]-arrived[i-1]) : null;
     const cls = i===cur? "current" : i<cur? "passed" : "future";
     return `<tr class="${cls}"><td class="st">${i+1}. ${s.name}</td>
       <td>${s.arrival??"–"}</td>
       <td>${secIn?`<span class="mode ${secIn.mode}">${secIn.mode==="run"?"ラン":"歩"}</span>`:"スタート"}</td>
       <td>${secIn?secIn.km.toFixed(2)+"km":"–"}</td>
       <td>${dt!=null?fmtDur(dt):"–"}</td>
-      <td>${dt!=null?fmtPace(dt,secIn.km):"–"}</td>
+      <td>${dt!=null?fmtPace(dt,s.lapKm!=null?s.lapKm:secIn.km):"–"}</td>
       <td>${photoOf(s)?`<button class="thumb" onclick="openPhoto(${i})" aria-label="${esc(s.name)}の写真を拡大"><img src="${esc(photoOf(s).src)}" alt="${esc(s.name)}の写真" loading="lazy"></button>`:""}</td></tr>`;
   }).join("");
 }
