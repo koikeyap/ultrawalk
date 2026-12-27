@@ -56,13 +56,14 @@ footer{font-size:12px;color:var(--mut);text-align:center;padding:0 16px 30px}
 #geoMap{height:440px;border-radius:10px;z-index:0;background:#e9f2e4}
 @media(max-width:640px){#geoMap{height:340px}}
 #fallbackMap{width:100%;height:auto;display:none;background:#eef5ea;border-radius:10px}
-.stationbar{display:flex;align-items:center;margin:14px 2px 2px}
-.stationbar .seg{flex:1;height:7px;border-radius:4px;margin:0 1px;opacity:.25}
+.stationbar{display:flex;align-items:center;margin:14px 2px 2px;width:100%;overflow:hidden}
+.stationbar .seg{flex:1 1 0;min-width:0;height:7px;border-radius:4px;margin:0 1px;opacity:.25}
 .stationbar .seg.passed{opacity:1}
 .stationbar .dot{width:9px;height:9px;border-radius:50%;background:#ced4da;border:2px solid #868e96;flex:none;position:relative}
 .stationbar .dot.passed{background:#fff;border-color:#343a40}
 .stationbar .dot.current{background:#e03131;border-color:#e03131;width:14px;height:14px;box-shadow:0 0 0 5px rgba(224,49,49,.25)}
 .barlabels{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+@media(max-width:640px){.stationbar{margin:12px 0 2px}.stationbar .seg{height:5px;margin:0}.stationbar .dot{width:5px;height:5px;border-width:1px}.stationbar .dot.current{width:11px;height:11px;box-shadow:0 0 0 3px rgba(224,49,49,.25)}}
 .photo-marker{background:none;border:none}
 .photo-marker img{width:42px;height:42px;border-radius:50%;object-fit:cover;
   border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);display:block;cursor:pointer;background:#dee2e6}
